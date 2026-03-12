@@ -1,0 +1,70 @@
+health:
+  name: stylesnap-health
+  handler: src/handlers/health/ping.ping
+  events:
+    - httpApi:
+        path: /health
+        method: GET
+
+createUser:
+  name: stylesnap-create-user
+  handler: src/handlers/auth/createUser.createUser
+  events:
+    - httpApi:
+        path: /create-user
+        method: POST
+
+addClosetItem:
+  name: stylesnap-add-closet-item
+  handler: src/handlers/closet/addItem.addItem
+  events:
+    - httpApi:
+        path: /closet/add
+        method: POST
+
+listClosetItems:
+  name: stylesnap-list-closet-items
+  handler: src/handlers/closet/listItems.listItems
+  events:
+    - httpApi:
+        path: /closet/list
+        method: GET
+
+deleteClosetItem:
+  name: stylesnap-delete-closet-item
+  handler: src/handlers/closet/deleteItem.deleteItem
+  events:
+    - httpApi:
+        path: /closet/delete
+        method: DELETE
+
+generateUploadUrl:
+  name: stylesnap-generate-upload-url
+  handler: src/handlers/closet/generateUploadUrl.generateUploadUrl
+  events:
+    - httpApi:
+        path: /closet/upload-url
+        method: GET
+
+analyzeClothing:
+  name: stylesnap-analyze-clothing
+  handler: src/handlers/closet/analyzeClothing.analyzeClothing
+  timeout: 30
+  events:
+    - httpApi:
+        path: /closet/analyze
+        method: POST
+
+generateOutfit:
+  handler: src/handlers/outfit/generateOutfit.generateOutfit
+  events:
+    - httpApi:
+        path: /outfit/generate
+        method: POST
+
+getOutfitHistory:
+  handler: src/handlers/outfit/getOutfitHistory.getOutfitHistory
+  events:
+    - httpApi:
+        path: /outfit/history
+        method: GET

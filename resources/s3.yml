@@ -1,0 +1,5 @@
+Resources:
+  StyleSnapBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: stylesnap-closet-dev-525279758632

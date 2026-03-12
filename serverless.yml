@@ -1,0 +1,30 @@
+service: stylesnap-backend
+
+useDotenv: true
+
+frameworkVersion: '4'
+
+custom:
+  accountId: ${aws:accountId}
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+  region: ap-south-1
+
+  environment:
+    BUCKET_NAME: stylesnap-closet-dev-525279758632
+    OPENAI_API_KEY: ${env:OPENAI_API_KEY}
+
+  iam:
+    role:
+      statements: ${file(resources/iam.yml):IamStatements}
+
+functions: ${file(resources/functions.yml)}
+
+resources:
+  - ${file(resources/dynamodb.yml)}
+  - ${file(resources/s3.yml)}
+
+plugins:
+  - serverless-offline
